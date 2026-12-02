@@ -1,4 +1,4 @@
-# Unity Catalog design for the project, read by scripts/setup_unity_catalog.py.
+# Unity Catalog design, read by Terraform (infra/terraform/unity_catalog).
 #
 # catalog = <env>_<domain>                     e.g. dev_wealth          (who owns the data)
 # bronze  = bronze_<source_system> per system  e.g. dev_wealth.bronze_core_banking (source lineage: where the data comes from, with a landing volume per system)
@@ -23,6 +23,6 @@ domains:
 
 # Cross-domain access: all users may read the market domain's gold layer.
 grants:
-  - principal: account users
+  - principal: account users # This is Databricks' in-built system group - in real life use a group from EntraID.
     domain: market
     layer: gold

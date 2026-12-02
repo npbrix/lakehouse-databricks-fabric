@@ -42,8 +42,9 @@ Two business domains (Data Mesh), each with its own catalog per environment.
 - **Bronze is organised by source system:** one schema per system (`bronze_core_banking`, `bronze_price_partner`, ...), each with its own `landing` volume, so you can always see where data comes from and grant access per source.
 - **Silver and gold are organised by business meaning:** one `silver` and one `gold` schema per domain. Silver holds business entities, gold holds the domain's data products.
 - **Only gold is shared across domains:** other teams get `SELECT` on the market domain's gold layer, never on bronze or silver, so consumers depend on curated, stable data products.
-- **Everything is code:** `config/unity_catalog.yml` describes the design and `scripts/setup_unity_catalog.py` applies it idempotently, so the setup can be reviewed, repeated and recreated.
+- **Everything as code:** Unity Catalog (catalogs, schemas, grants, tags) and service principals are managed by Terraform in infra/terraform/unity_catalog. Every change goes through terraform plan and apply, never the UI.
 - **Adding a domain or a source system** means a few lines in the YAML file and a re-run of the script, with no code changes.
+- **Workloads**: pipelines and jobs are deployed with Databricks Asset Bundles (databricks.yml, resources/).
 
 ## Getting started
 
@@ -64,8 +65,8 @@ databricks bundle run wealth_pipeline
 - [x] Synthetic source data
 - [x] Bronze: metadata-driven ingestion with Auto Loader
 - [x] Schema evolution: from rescued data to a governed column
-- [ ] Unity Catalog, access model and grants with Terraform   *(in progress)*
-- [ ] CI/CD: dev → test → prod with bundles, Terraform and approvals
+- [x] Unity Catalog, access model and grants with Terraform
+- [ ] CI/CD: dev → test → prod with bundles, Terraform and approvals    *(in progress)*
 - [ ] Ingestion patterns per source: Oracle CDC, watermark, snapshot diff, full load
 - [ ] Ingestion operations: data quality framework, quarantine, replay, SLAs and cut-over
 - [ ] Silver: cleansing and data quality rules from configuration
