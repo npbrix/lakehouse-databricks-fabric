@@ -21,7 +21,7 @@ Three layers, each with its own tool, team and pace of change:
 
 Grants use databricks_grants (authoritative), so grants made outside Terraform are removed
 on the next apply. Tags in Terraform are additive: Terraform only manages the tags it
-created (governed tags, session 9, stop unknown tag keys). One state per environment.
+created (governed tags, later session, stop unknown tag keys). One state per environment.
 
 ## Alternatives considered
 - Keep the Python script (or the Databricks SDK/CLI): simple, but no plan before a change
@@ -36,6 +36,7 @@ created (governed tags, session 9, stop unknown tag keys). One state per environ
 ## Consequences
 Existing objects were imported, not recreated. Databricks sets some attributes itself
 (storage_root, properties), so Terraform ignores them with lifecycle ignore_changes.
-In this project state is local (one Terraform workspace per environment). In production
+State starts local (one Terraform workspace per environment) and moves to HCP Terraform
+(free plan, local execution) later session, so CI/CD can use it. At an Azure customer
 state is remote with locking (e.g. Azure Storage), and apply only runs from CI/CD with a
 service principal.
