@@ -21,6 +21,18 @@ Source systems ──> Landing volumes ──> Bronze ──> Silver ──> Gol
 - Synthetic source data with deliberate data quality issues and schema drift
 - Runs on Databricks Free Edition (serverless)
 
+## Design documents
+
+Analysis and design come before code, as in a customer project.
+
+| Document | Content |
+|---|---|
+| [Requirements](docs/requirements.md) | Business questions and KPIs the solution must answer |
+| [Source analysis](docs/source-analysis.md) | Keys, delivery, deletes, late data and quality findings per source |
+| [Silver data model](docs/data-model-silver.md) | Conceptual and logical model per domain |
+| [Source-to-target mapping](docs/mapping-silver.md) | Column-level mapping from bronze to silver |
+| [Rule catalog](config/quality/) | Data quality rules with owner and severity, used by the pipelines |
+
 ## Unity Catalog design
 
 Two business domains (Data Mesh), each with its own catalog per environment.
@@ -36,7 +48,7 @@ Two business domains (Data Mesh), each with its own catalog per environment.
 | Wealth | `dev_wealth`, `prod_wealth` | `core_banking`, `legacy_accounts` |
 | Market | `dev_market`, `prod_market` | `investment_system`, `business_reference`, `price_partner` |
 
-## Unity Catalog design
+## Design principles
 
 - **One catalog per domain and environment** (`dev_wealth`, `prod_market`, ...): each domain owns its data and access rights (Data Mesh), and dev and prod are fully separated.
 - **Bronze is organised by source system:** one schema per system (`bronze_core_banking`, `bronze_price_partner`, ...), each with its own `landing` volume, so you can always see where data comes from and grant access per source.
@@ -52,8 +64,10 @@ Two business domains (Data Mesh), each with its own catalog per environment.
 pip install -r requirements.txt
 pip install -e .
 python -m pytest
-python scripts/setup_unity_catalog.py --env dev
-python scripts/generate_data.py --batch 1 --upload
+terraform -chdir=infra/terraform/unity_catalog init
+terraform -chdir=infra/terraform/unity_catalog workspace select uc-dev
+terraform -chdir=infra/terraform/unity_catalog apply -var-file=dev.tfvars
+python scripts/generate_data.py --batch 1 --env dev --upload
 databricks bundle deploy
 databricks bundle run wealth_pipeline
 ```
@@ -69,6 +83,7 @@ databricks bundle run wealth_pipeline
 - [ ] CI/CD: dev → test → prod with bundles, Terraform and approvals    *(in progress)*
 - [ ] Ingestion patterns per source: Oracle CDC, watermark, snapshot diff, full load
 - [ ] Ingestion operations: data quality framework, quarantine, replay, SLAs and cut-over
+- [ ] Analysis and design: requirements, source analysis, silver data model, mapping and rule catalog    *(in progress)*
 - [ ] Silver: cleansing and data quality rules from configuration
 - [ ] Gold: Kimball, SCD2 and data products with data contracts and output ports
 - [ ] Governance: classification tags, ABAC masking and lineage
@@ -84,3 +99,5 @@ databricks bundle run wealth_pipeline
 | [0001](docs/decisions/0001-synthetic-data.md) | Synthetic data with deliberate errors |
 | [0002](docs/decisions/0002-bronze-schema-contract.md) | Bronze: explicit schema with rescued data |
 | [0003](docs/decisions/0003-unity-catalog-naming.md) | Source systems in bronze, business meaning in silver and gold |
+| [0004](docs/decisions/0004-terraform-for-the-platform.md) | Terraform for the platform, bundles for workloads |
+| [0012](docs/decisions/0012-data-model-silver-and-gold.md) | Integrated silver, dimensional gold, owned by the domains |
