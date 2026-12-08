@@ -1,8 +1,8 @@
 ## Conceptual model
 
-# A customer owns no or many many accounts (o{ = 0 or many), and an account belongs to exactly one customer.
-# An account has no or many accounts, and a transaction belongs to exactly one account.
-# A security is traded in no or many transactions, and a transaction belongs to no or one security.
+### A customer owns no or many many accounts (o{ = 0 or many), and an account belongs to exactly one customer.
+### An account has no or many accounts, and a transaction belongs to exactly one account.
+### A security is traded in no or many transactions, and a transaction belongs to no or one security.
 etc.
 
 
