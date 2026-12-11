@@ -1,4 +1,4 @@
-from quality.rules import get_rules, quarantine_sql
+from quality.rule_helpers import get_rules, quarantine_sql
 
 RULES = [
     {"name": "transaction_amount_positive", "table_name": "transaction",

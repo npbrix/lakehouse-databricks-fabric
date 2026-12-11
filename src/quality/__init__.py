@@ -1,2 +1,4 @@
-"""Data quality for the silver layer: rule helpers (rules.py) and pipeline helpers (silver_quality.py)."""
+"""Data quality for the silver layer: rule helpers (rule_helpers.py)
+ and pipeline helpers (quality_gate_helpers.py).
+ """
 

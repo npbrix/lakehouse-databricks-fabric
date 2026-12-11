@@ -2,7 +2,7 @@ import pytest
 
 pytest.importorskip("pyspark")  # Databricks Connect brings pyspark
 
-from transformations.silver import standardize_customer, standardize_transaction
+from transformations.silver_transform_helpers import standardize_customer, standardize_transaction
 
 
 def test_transaction_codes_are_cleaned(spark) -> None:

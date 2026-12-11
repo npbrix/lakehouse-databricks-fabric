@@ -1,4 +1,8 @@
-"""Standardize bronze rows for silver: one function per silver table, DataFrame in, DataFrame out.
+"""HELPER MODULE, not run on its own. 
+Imported by: src/pipelines/silver_wealth.py, src/pipelines/silver_market.py,
+ tests/test_silver_transform_helpers.py.
+
+Standardize bronze rows for silver: one function per silver table, DataFrame in, DataFrame out.
 
 The column types already come from the bronze contract (explicit schema, ADR 0002). A value that
 does not fit its type is not silently turned into NULL: Auto Loader keeps it in _rescued_data,
