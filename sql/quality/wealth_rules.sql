@@ -17,7 +17,7 @@
 --
 -- constraint and description use double quotes, so they can contain single quotes.
 
-CREATE OR REPLACE TABLE IDENTIFIER(:catalog || '.silver.dq_rules') (
+CREATE OR REPLACE TABLE IDENTIFIER(:catalog || '.dq.rules') (
   name         STRING NOT NULL COMMENT 'Unique rule name, the expectation name in the event log',
   table_name   STRING NOT NULL COMMENT 'Silver table the rule checks, or dq_<check> for a validation table',
   `constraint` STRING NOT NULL COMMENT 'SQL condition that is true for a good row',
@@ -27,7 +27,7 @@ CREATE OR REPLACE TABLE IDENTIFIER(:catalog || '.silver.dq_rules') (
 )
 COMMENT 'Data quality rules of the wealth domain. Owner: wealth_team. Source: sql/quality/wealth_rules.sql';
 
-INSERT INTO IDENTIFIER(:catalog || '.silver.dq_rules') VALUES
+INSERT INTO IDENTIFIER(:catalog || '.dq.rules') VALUES
   -- customer
   ('customer_id_not_null', 'customer', "customer_id IS NOT NULL", 'completeness', 'fail',
    "The key. Without it the upsert cannot work, so the extract is broken."),

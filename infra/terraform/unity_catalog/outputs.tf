@@ -8,12 +8,12 @@ output "catalogs" {
   value = [for d in module.domain : d.catalog]
 }
 
-# Used in databricks.yml (run_as) and in the CI/CD secrets in session 10.
+# Used in databricks.yml - one per domain.
 # Databricks-pattern: a service principal is identified by its application ID (UUID).
 # Pipelines and jobs in test and prod run as this:
 # databricks.yml use it in run_as.
 output "pipelines_service_principal" {
-  value = databricks_service_principal.pipelines.application_id
+  value = { for domain, sp in databricks_service_principal.pipelines : domain => sp.application_id }
 }
 
 # Application ID (UUID) of the CI/CD service principal.

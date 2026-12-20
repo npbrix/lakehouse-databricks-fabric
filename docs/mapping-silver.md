@@ -1,11 +1,11 @@
 # Source-to-target mapping – bronze to silver
 
 Source = bronze table in catalog <env>_<domain>. Target = silver table in the same catalog.
-Rule = name of a data quality rule in the rule catalog [config/quality/wealth.yml](../config/quality/wealth.yml), with its severity in brackets.
+Rule = name of a data quality rule in the rule catalog [sql/quality/wealth_rules.sql](sql\quality\wealth_rules.sql), with its severity in brackets.
 
 ## Target: silver.transaction  <-  Source: bronze_core_banking.transactions (wealth)
 
-| Silver column (target) | Bronze column (source)                       | Transformation        | Type          | Key | Rule (config/quality/wealth.yml)      |
+| Silver column (target) | Bronze column (source)                       | Transformation        | Type          | Key | Rule (sql/quality/wealth_rules.sql)      |
 |------------------------|----------------------------------------------|-----------------------|---------------|-----|---------------------------------------|
 | transaction_id         | bronze_core_banking.transactions.transaction_id   | trim, upper case | STRING        | PK  | transaction_id_not_null (fail)        |
 | account_id             | bronze_core_banking.transactions.account_id       | none             | BIGINT        | FK  | transaction_account_exists (warn)     |

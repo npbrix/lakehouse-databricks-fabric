@@ -16,7 +16,8 @@ so a new dataset or source system only needs new configuration, not new code.
 import sys
 
 from pyspark import pipelines as dp
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 
 # Provide the active Spark session for pipeline configuration access.
 spark = SparkSession.builder.getOrCreate()
@@ -26,6 +27,7 @@ ENV = spark.conf.get("lakehouse.env")                 # dev or prod
 DOMAIN = spark.conf.get("lakehouse.domain")           # wealth or market
 SRC_PATH = spark.conf.get("lakehouse.src_path")       # synced src/ folder in the workspace
 SOURCES_DIR = spark.conf.get("lakehouse.sources_dir")  # synced config/sources/ folder
+BRONZE_RESET_ALLOWED = spark.conf.get("lakehouse.bronze_reset_allowed", "false")
 
 # Make our own package (src/ingestion) importable inside the pipeline.
 sys.path.append(SRC_PATH)
@@ -62,6 +64,7 @@ def define_bronze_table(dataset) -> None:
             "lakehouse.layer": "bronze",
             "lakehouse.source_system": dataset.source_system,
             "lakehouse.source_format": dataset.format,
+            "pipelines.reset.allowed": BRONZE_RESET_ALLOWED, # default: false (protects the table from a full refresh), normal runs append new rows.
         },
     )
     def bronze_table():

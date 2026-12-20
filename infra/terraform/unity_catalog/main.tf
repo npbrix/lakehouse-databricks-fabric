@@ -1,12 +1,12 @@
 # TO DO: This file must be re-visited
 
 locals {
-  # One source of truth: the same YAML that described the design in session 1.
+  # One source of truth
   uc_config = yamldecode(file("${path.module}/../../../config/unity_catalog.yml"))
   grants    = lookup(local.uc_config, "grants", [])
 }
 
-# Safety net: the tfvars file must match the selected Terraform workspace (step 6),
+# Safety net: the tfvars file must match the selected Terraform workspace,
 # so dev settings can never be applied to the prod state by mistake.
 resource "terraform_data" "env_guard" {
   lifecycle {
@@ -18,13 +18,15 @@ resource "terraform_data" "env_guard" {
 }
 
 # Service principals: machine identities, one set per environment.
-# Pipelines and jobs in test and prod run as sp_pipelines (run_as, session 10).
+# Pipelines and jobs in test and prod run as sp_pipelines.
 resource "databricks_service_principal" "cicd" {
   display_name = "sp_cicd_${var.env}"
 }
 
+# one per domain, so the wealth pipelines can never write to the market catalog.
 resource "databricks_service_principal" "pipelines" {
-  display_name = "sp_pipelines_${var.env}"
+  for_each     = local.uc_config.domains
+  display_name = "sp_pipelines_${each.key}_${var.env}" #e.g. sp_pipelines_wealth_dev
 }
 
 # CI/CD deploys bundles and runs Terraform, so in Free Edition it is a workspace admin.
@@ -49,7 +51,7 @@ module "domain" {
   owner          = lookup(each.value, "owner", null)
 
   # UC grants to a service principal use its application ID, not its display name.
-  writer_principal = databricks_service_principal.pipelines.application_id
+  writer_principal = databricks_service_principal.pipelines[each.key].application_id
 
   # Only the grants that belong to this domain.
   grants = [

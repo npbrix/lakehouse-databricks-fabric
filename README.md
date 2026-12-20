@@ -31,7 +31,7 @@ Analysis and design come before code, as in a customer project.
 | [Source analysis](docs/source-analysis.md) | Keys, delivery, deletes, late data and quality findings per source |
 | [Silver data model](docs/data-model-silver.md) | Conceptual and logical model per domain |
 | [Source-to-target mapping](docs/mapping-silver.md) | Column-level mapping from bronze to silver |
-| [Rule catalog](config/quality/) | Data quality rules with owner and severity, used by the pipelines |
+| [Rule catalog](sql/quality/) | Data quality rules with owner and severity, used by the pipelines |
 
 ## Unity Catalog design
 
@@ -55,17 +55,19 @@ Two business domains (Data Mesh), each with its own catalog per environment.
 - **Silver and gold are organised by business meaning:** one `silver` and one `gold` schema per domain. Silver holds business entities, gold holds the domain's data products.
 - **Only gold is shared across domains:** other teams get `SELECT` on the market domain's gold layer, never on bronze or silver, so consumers depend on curated, stable data products.
 - **Everything as code:** Unity Catalog (catalogs, schemas, grants, tags) and service principals are managed by Terraform in infra/terraform/unity_catalog. Every change goes through terraform plan and apply, never the UI.
-- **Adding a domain or a source system** means a few lines in the YAML file and a re-run of the script, with no code changes.
-- **Workloads**: pipelines and jobs are deployed with Databricks Asset Bundles (databricks.yml, resources/).
+- **Adding a domain or a source system** means a few lines in the YAML file and a terraform apply, with no code changes.
+- **Workloads**: pipelines and jobs are deployed with Databricks Asset Bundles (Declarative Automation Bundles) (databricks.yml, resources/).
+- **Quality rules belong to the domain:** one rule table, `dq.rules`, per domain catalog.
+
 
 ## Getting started
 
 ```powershell
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 pip install -e .
 python -m pytest
 terraform -chdir=infra/terraform/unity_catalog init
-terraform -chdir=infra/terraform/unity_catalog workspace select uc-dev
+terraform -chdir=infra/terraform/unity_catalog workspace select dev
 terraform -chdir=infra/terraform/unity_catalog apply -var-file=dev.tfvars
 python scripts/generate_data.py --batch 1 --env dev --upload
 databricks bundle deploy
@@ -101,3 +103,4 @@ databricks bundle run wealth_pipeline
 | [0003](docs/decisions/0003-unity-catalog-naming.md) | Source systems in bronze, business meaning in silver and gold |
 | [0004](docs/decisions/0004-terraform-for-the-platform.md) | Terraform for the platform, bundles for workloads |
 | [0012](docs/decisions/0012-data-model-silver-and-gold.md) | Integrated silver, dimensional gold, owned by the domains |
+| [0013](docs/decisions/0013-quality-rule-in-a-table.md) | Data quality rules in a Delta table, one per domain |

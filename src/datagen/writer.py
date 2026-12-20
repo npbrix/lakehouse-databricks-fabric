@@ -6,6 +6,7 @@ from pathlib import Path
 
 from datagen.generator import Batch
 
+
 def _write_jsonl(path: Path, rows: list[dict]) -> None:
     # JSON Lines: one JSON object per line, a common format for system extracts.
     path.parent.mkdir(parents=True, exist_ok=True)
