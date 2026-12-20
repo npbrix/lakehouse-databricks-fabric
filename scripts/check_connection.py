@@ -1,5 +1,6 @@
 from databricks.connect import DatabricksSession
 
+
 def main() -> None:
     spark = DatabricksSession.builder.serverless().getOrCreate()
     for row in spark.range(5).collect():

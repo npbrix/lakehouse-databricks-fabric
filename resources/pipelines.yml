@@ -23,6 +23,7 @@ resources:
         lakehouse.domain: wealth
         lakehouse.src_path: ${workspace.file_path}/src
         lakehouse.sources_dir: ${workspace.file_path}/config/sources
+        lakehouse.bronze_reset_allowed: ${var.bronze_reset_allowed}
 
     market_pipeline:
       name: market_pipeline
@@ -40,3 +41,4 @@ resources:
         lakehouse.domain: market
         lakehouse.src_path: ${workspace.file_path}/src
         lakehouse.sources_dir: ${workspace.file_path}/config/sources
+        lakehouse.bronze_reset_allowed: ${var.bronze_reset_allowed}

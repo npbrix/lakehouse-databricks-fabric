@@ -1,7 +1,7 @@
 -- Data quality rules of the market domain. See wealth_rules.sql for the columns and actions.
 -- :catalog is a parameter, e.g. dev_market.
 
-CREATE OR REPLACE TABLE IDENTIFIER(:catalog || '.silver.dq_rules') (
+CREATE OR REPLACE TABLE IDENTIFIER(:catalog || '.dq.rules') (
   name         STRING NOT NULL COMMENT 'Unique rule name, the expectation name in the event log',
   table_name   STRING NOT NULL COMMENT 'Silver table the rule checks, or dq_<check> for a validation table',
   `constraint` STRING NOT NULL COMMENT 'SQL condition that is true for a good row',
@@ -11,7 +11,7 @@ CREATE OR REPLACE TABLE IDENTIFIER(:catalog || '.silver.dq_rules') (
 )
 COMMENT 'Data quality rules of the market domain. Owner: market_team. Source: sql/quality/market_rules.sql';
 
-INSERT INTO IDENTIFIER(:catalog || '.silver.dq_rules') VALUES
+INSERT INTO IDENTIFIER(:catalog || '.dq.rules') VALUES
   -- security
   ('security_id_not_null', 'security', "security_id IS NOT NULL", 'completeness', 'fail',
    "The key. Without it the upsert cannot work, so the extract is broken."),
