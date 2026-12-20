@@ -10,6 +10,9 @@ variables:
   env:
     description: The environment to deploy to. Used as prefix on catalog name, for example dev_wealth.
     default: dev
+  bronze_reset_allowed:
+    description: set to "true" only for a deliberate full refresh of bronze (replay).
+    default: "false"
 
 targets:
   dev:

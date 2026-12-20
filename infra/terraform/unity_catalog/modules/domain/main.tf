@@ -63,6 +63,21 @@ resource "databricks_schema" "business" {
   comment      = "${each.key} layer for ${var.domain}"
 }
 
+# --- Data quality: the domain's rule table--------------------------------------
+# Custom: one schema per domain for the rule table dq.rules.
+# The rules cover bronze, silver, gold.
+# So this rules table does not belong to a specifik layer.
+resource "databricks_schema" "quality" {
+  catalog_name = databricks_catalog.this.name
+  name         = "dq"
+  comment      = "Data quality rules for the whole ${var.domain} domain"
+
+  lifecycle {
+    ignore_changes = [properties]
+  }
+
+}
+
 # --- Tags ----------------------------------------------------------------------
 # DB-BestPractice: tag objects so they can be searched, governed and cost allocated.
 # Domain and environment are tagged on the catalog. 

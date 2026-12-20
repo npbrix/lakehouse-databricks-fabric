@@ -6,14 +6,15 @@ All grants are managed by Terraform (infra/terraform/unity_catalog).
 | Persona | Group | dev | test | prod |
 |---|---|---|---|---|
 | Platform admins | platform_admins | Owner of all catalogs | Owner | Owner |
-| Domain data engineers | <domain>_engineers | ALL PRIVILEGES on own domain | SELECT on own domain | SELECT on own domain |
+| Domain data engineers | domain<domain>_engineers | ALL PRIVILEGES on own domain | SELECT on own domain | SELECT on own domain |
 | Analysts | analysts | SELECT on gold | SELECT on gold | SELECT on gold |
 | CI/CD | sp_cicd_<env> (service principal) | Deploys bundles and Terraform | Deploys | Deploys |
 | Fabric / Power BI | sp_fabric (service principal) | - | - | SELECT on gold output ports |
 | Everyone (implemented in Free Edition) | account users | SELECT on market gold | SELECT on market gold | SELECT on market gold |
+| Pipelines | sp_pipelines_<domain>domain (service principal) | Writes to its own domain only | Same | Same |
 
 Free Edition has no account console, so groups cannot be created there, but
-workspace-level service principals can (sp_cicd and sp_pipelines, created by Terraform).
+workspace-level service principals can (sp_cicd and sp_pipelines_<domain>domain, created by Terraform).
 
 ## Identity source: Microsoft Entra ID
 

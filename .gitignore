@@ -226,3 +226,10 @@ __marimo__/
 .databricks/
 .databrickscfg
 .env
+data/
+
+# Terraform: provider-downloads and state only needed locally
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/

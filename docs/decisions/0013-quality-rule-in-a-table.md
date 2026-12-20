@@ -7,12 +7,15 @@ Silver needs about 35 quality rules agreed with the business. The pipeline must 
 and the business must be able to see which rules apply to each table and how often they fail.
 
 ## Decision
-One rule table per domain, <env>_<domain>.silver.dq_rules, as in Databricks' "portable and
+One rule table per domain, <env>_<domain>.dq.rules, as in Databricks' "portable and
 reusable expectations" pattern: name, constraint and tag, plus table_name, action and
 description. The table is built from sql/quality/<domain>_rules.sql by a job task before the
 pipeline runs. The pipeline reads it with spark.read.table and applies the rules with
 expect_all. Rules across tables or rows are materialized views in the pipeline code with an
 is_valid column; their expectation is a row in the same table.
+
+The table has its own schema, dq, in each domain catalog.
+The rules cover bronze, silver and gold, so the table belongs to the domain and not to one layer. Databricks shows the pattern but does not say which schema to use: this is a project choice.
 
 ## Alternatives
 - Rules in a Python module: Databricks' other documented option. Simplest code, but the

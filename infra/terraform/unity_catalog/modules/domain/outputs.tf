@@ -12,5 +12,6 @@ output "schemas" {
   value = concat(
     [for s in databricks_schema.bronze : s.id],
     [for s in databricks_schema.business : s.id],
+    [databricks_schema.quality.id],
   )
 }

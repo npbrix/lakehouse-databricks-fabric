@@ -4,7 +4,7 @@ Read and validate the bronze source configuration (config/sources/<domain>/<sour
 The pipeline (src/pipelines/bronze.py) uses it to generate one bronze table per dataset.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
