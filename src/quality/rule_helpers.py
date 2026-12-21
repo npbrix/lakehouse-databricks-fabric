@@ -1,16 +1,15 @@
 """HELPER MODULE, not run on its own.
 
 
-
 Imported by: src/quality/quality_gate_helpers.py, tests/test_rule_helpers.py.
 
 Pick data quality rules and build the quarantine condition.
 
-The rules themselves are rows in the table <catalog>.silver.dq_rules
+The rules themselves are rows in the table <catalog>.dq.rules
 (sql/quality/<domain>_rules.sql, ADR 0013).
 """
 
-# these are the actions that can be taken when a rule is broken. The rules themselves are in silver.dq_rules.
+# these are the actions that can be taken when a rule is broken. The rules themselves are in dq.rules.
 ACTIONS = ["warn", "quarantine", "drop", "fail"]
 
 
@@ -21,7 +20,7 @@ def get_rules(rules: list[dict], table_name: str, action: str) -> dict[str, str]
     expectations". We select on table and action, because one table has rules with
     different actions.
     """
-    # input: a list of dicts from silver.dq_rules
+    # input: a list of dicts from dq.rules
     # filter: keep only the rules where table_name = the given table AND action = the given action. 
     # output: a dict with key = rule name and value = constraint.
     # Example: get_rules(rules, "transaction", "quarantine") returns {"transaction_amount_positive": "amount > 0",

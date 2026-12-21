@@ -2,7 +2,7 @@
 
 Imported by the data pipelines: src/pipelines/silver_wealth.py, src/pipelines/silver_market.py.
 
-Pipeline helpers that apply the silver quality rules from the table silver.dq_rules.
+Pipeline helpers that apply the silver quality rules from the table dq.rules.
 
 To be used across layers.
 

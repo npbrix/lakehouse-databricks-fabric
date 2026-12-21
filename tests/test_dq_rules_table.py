@@ -1,4 +1,4 @@
-"""Checks the data quality rule table (silver.dq_rules) itself, not the data it checks.
+"""Checks the data quality rule table (dq.rules) itself, not the data it checks.
 
 The rules live as rows in a Delta table, so a typo there (a misspelled action, a duplicate
 name) would only show up when a pipeline runs. This test catches those mistakes earlier.
@@ -23,7 +23,7 @@ TAGS = {"completeness", "validity", "consistency", "uniqueness", "integrity"}
 @pytest.mark.parametrize("catalog", ["dev_wealth", "dev_market"])
 def test_rule_table_is_valid(spark, catalog: str) -> None:
     # Read the rule table into plain Python dicts, one per rule. It is small, so collect() is fine.
-    rules = [row.asDict() for row in spark.read.table(f"{catalog}.silver.dq_rules").collect()]
+    rules = [row.asDict() for row in spark.read.table(f"{catalog}.dq.rules").collect()]
 
     # Two rules with the same name would be ambiguous in results and quarantine records.
     names = [rule["name"] for rule in rules]
